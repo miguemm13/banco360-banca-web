@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Resumen General</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar-panel">
+            <div class="brand">
+                
+                <img src="images/banco360-logo.svg" alt="BANCO 360" class="brand__logo">
+            </div>
+            <nav class="sidebar-nav">
+                <p class="nav-section-label">Principal</p>
+                <button type="button" class="nav-item is-active" data-nav="landing">
+                    <i class="bx bx-home-alt-2"></i> Resumen
+                </button>
+                <button type="button" class="nav-item" data-nav="historial">
+                    <i class="bx bx-list-ul"></i> Historial
+                </button>
+                
+                <p class="nav-section-label">Operaciones en Bs.</p>
+                <button type="button" class="nav-item" data-nav="transferencia">
+                    <i class="bx bx-transfer-alt"></i> Transferencias
+                </button>
+                <button type="button" class="nav-item" data-nav="pagomovil">
+                    <i class="bx bx-mobile-alt"></i> Pago móvil
+                </button>
+                <button type="button" class="nav-item" data-nav="deposito">
+                    <i class="bx bx-down-arrow-circle"></i> Depósitos
+                </button>
+
+                <p class="nav-section-label">Ajustes</p>
+                <button type="button" class="nav-item" data-nav="perfil">
+                    <i class="bx bx-user"></i> Ver perfil
+                </button>
+                <button type="button" class="nav-item" id="btn-theme-toggle">
+                    <i class="bx bx-sun"></i> <span>Modo claro</span>
+                </button>
+                <button type="button" class="nav-item nav-item--danger" id="btn-logout" style="color: var(--negative);">
+                    <i class="bx bx-log-out-circle"></i> Cerrar sesión
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar__titles">
+                    <h1 class="topbar__title" id="main-heading">Resumen</h1>
+                    <p class="topbar__subtitle" id="main-subtitle">Cuenta corriente en bolívares (Bs.) — Banco 360</p>
+                </div>
+                <div class="topbar__actions">
+                    <div class="account-chip">Cuenta ••••9012 • Bs.</div>
+                    <div class="pill pill--ok">
+                        <span class="pill__dot"></span>
+                        Sesión activa
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-views">
+                <section id="view-landing" class="view view--active">
+                    <div class="grid-landing">
+                        <div class="card card--balance card--glass">
+                            <div class="card__head">
+                                <h2 class="card__title">Saldo actual</h2>
+                                <button type="button" class="icon-btn" id="toggle-balance" aria-label="Alternar visibilidad">
+                                    <i id="toggle-balance-icon" class="bx bx-show"></i>
+                                </button>
+                            </div>
+                            <div class="balance__label">Disponible en cuenta corriente</div>
+                            <div class="balance__amount" id="balance-display-container">
+                                <span class="balance__value" id="balance-display">Bs. 0,00</span>
+                                <span class="balance__currency">VES</span>
+                            </div>
+                            <div class="balance__masked is-hidden" id="balance-masked" hidden>
+                                •••••••
+                            </div>
+                        </div>
+
+                        <div class="card card--glass">
+                            <div class="card__head card__head--row">
+                                <h2 class="card__title">Últimas transacciones</h2>
+                                <button type="button" class="link-btn" onclick="window.location.href='historial.html'">Ver historial completo</button>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table data-table--interactive">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Concepto</th>
+                                            <th>Tipo</th>
+                                            <th class="num">Importe</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mini-historial-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+        import { DashboardModelo } from './js/dashboard-modelo.js';
+        import { DashboardVista } from './js/dashboard-vista.js';
+        import { DashboardControlador } from './js/dashboard-controlador.js';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelo = new DashboardModelo();
+            const vista = new DashboardVista(modelo);
+            const controlador = new DashboardControlador(modelo, vista);
+            
+            controlador.init();
+        });
+    </script>
+</body>
+</html>

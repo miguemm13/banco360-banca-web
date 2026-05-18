@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Historial de Movimientos</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar-panel">
+            <div class="brand">
+                
+                <img src="images/banco360-logo.svg" alt="BANCO 360" class="brand__logo">
+            </div>
+            <nav class="sidebar-nav">
+                <p class="nav-section-label">Principal</p>
+                <button type="button" class="nav-item" data-nav="landing">
+                    <i class="bx bx-home-alt-2"></i> Resumen
+                </button>
+                <button type="button" class="nav-item is-active" data-nav="historial">
+                    <i class="bx bx-list-ul"></i> Historial
+                </button>
+                
+                <p class="nav-section-label">Operaciones en Bs.</p>
+                <button type="button" class="nav-item" data-nav="transferencia">
+                    <i class="bx bx-transfer-alt"></i> Transferencias
+                </button>
+                <button type="button" class="nav-item" data-nav="pagomovil">
+                    <i class="bx bx-mobile-alt"></i> Pago móvil
+                </button>
+                <button type="button" class="nav-item" data-nav="deposito">
+                    <i class="bx bx-down-arrow-circle"></i> Depósitos
+                </button>
+
+                <p class="nav-section-label">Ajustes</p>
+                <button type="button" class="nav-item" data-nav="perfil">
+                    <i class="bx bx-user"></i> Ver perfil
+                </button>
+                <button type="button" class="nav-item" id="btn-theme-toggle">
+                    <i class="bx bx-sun"></i> <span>Modo claro</span>
+                </button>
+                <button type="button" class="nav-item nav-item--danger" id="btn-logout" style="color: var(--negative);">
+                    <i class="bx bx-log-out-circle"></i> Cerrar sesión
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar__titles">
+                    <h1 class="topbar__title" id="main-heading">Historial de Movimientos</h1>
+                    <p class="topbar__subtitle" id="main-subtitle">Consulta y filtra tus operaciones en Bolívares</p>
+                </div>
+                <div class="topbar__actions">
+                    <div class="account-chip">Cuenta ••••9012 • Bs.</div>
+                    <div class="pill pill--ok">
+                        <span class="pill__dot"></span>
+                        Sesión activa
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-views">
+                <section id="view-historial" class="view view--active">
+                    <div class="filter-group" style="margin-bottom: 1.25rem;">
+                        <button type="button" class="filter-btn is-active" data-filter="all">Todos los movimientos</button>
+                        <button type="button" class="filter-btn" data-filter="in">Solo entradas (Crédito)</button>
+                        <button type="button" class="filter-btn" data-filter="out">Solo salidas (Débito)</button>
+                    </div>
+                    <div class="card card--glass">
+                        <div class="table-wrap">
+                            <table class="data-table data-table--interactive">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Concepto e Identificador</th>
+                                        <th>Clasificación</th>
+                                        <th class="num">Monto Neto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historial-completo-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-detalle" class="view" hidden>
+                    <div class="card card--glass card--detail">
+                        <button type="button" id="btn-back-to-historial" class="back-btn mb-4">
+                            <i class="bx bx-arrow-back"></i> Volver al Historial Completo
+                        </button>
+                        <h2 class="section-title" style="margin-top: 1rem;">Detalle de la Operación</h2>
+                        <dl id="detalle-fields" class="detail-list"></dl>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+        import { DashboardModelo } from './js/dashboard-modelo.js';
+        import { DashboardVista } from './js/dashboard-vista.js';
+        import { DashboardControlador } from './js/dashboard-controlador.js';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelo = new DashboardModelo();
+            const vista = new DashboardVista(modelo);
+            const controlador = new DashboardControlador(modelo, vista);
+            controlador.init();
+            
+            // Actualizar filtros UI
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("is-active"));
+                    btn.classList.add("is-active");
+                });
+            });
+        });
+    </script>
+</body>
+</html>

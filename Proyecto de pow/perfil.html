@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Mi Perfil y Seguridad</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar-panel">
+            <div class="brand">
+                
+                <img src="images/banco360-logo.svg" alt="BANCO 360" class="brand__logo">
+            </div>
+            <nav class="sidebar-nav">
+                <p class="nav-section-label">Principal</p>
+                <button type="button" class="nav-item" data-nav="landing">
+                    <i class="bx bx-home-alt-2"></i> Resumen
+                </button>
+                <button type="button" class="nav-item" data-nav="historial">
+                    <i class="bx bx-list-ul"></i> Historial
+                </button>
+                
+                <p class="nav-section-label">Operaciones en Bs.</p>
+                <button type="button" class="nav-item" data-nav="transferencia">
+                    <i class="bx bx-transfer-alt"></i> Transferencias
+                </button>
+                <button type="button" class="nav-item" data-nav="pagomovil">
+                    <i class="bx bx-mobile-alt"></i> Pago móvil
+                </button>
+                <button type="button" class="nav-item" data-nav="deposito">
+                    <i class="bx bx-down-arrow-circle"></i> Depósitos
+                </button>
+
+                <p class="nav-section-label">Ajustes</p>
+                <button type="button" class="nav-item is-active" data-nav="perfil">
+                    <i class="bx bx-user"></i> Ver perfil
+                </button>
+                <button type="button" class="nav-item" id="btn-theme-toggle">
+                    <i class="bx bx-sun"></i> <span>Modo claro</span>
+                </button>
+                <button type="button" class="nav-item nav-item--danger" id="btn-logout" style="color: var(--negative);">
+                    <i class="bx bx-log-out-circle"></i> Cerrar sesión
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar__titles">
+                    <h1 class="topbar__title" id="main-heading">Mi Perfil y Seguridad</h1>
+                    <p class="topbar__subtitle" id="main-subtitle">Visualiza tu información y actualiza tu contraseña</p>
+                </div>
+                <div class="topbar__actions">
+                    <div class="account-chip">Cuenta ••••9012 • Bs.</div>
+                    <div class="pill pill--ok">
+                        <span class="pill__dot"></span>
+                        Sesión activa
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-views">
+                <section id="view-perfil" class="view view--active">
+                    <div class="card card--glass">
+                        <h2 class="section-title">Información de la Cuenta</h2>
+                        <div style="margin-bottom: 2.5rem; margin-top: 1rem;">
+                            <p class="text-muted text-sm font-semibold uppercase">Identificador de Usuario</p>
+                            <p id="perfil-usuario-id" class="text-xl font-bold">Cargando...</p>
+                        </div>
+
+                        <h2 class="section-title">Actualizar Pregunta Secreta</h2>
+                        <form id="form-perfil-pregunta" class="form-grid" style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+                            <div class="form-field form-field--full">
+                                <label for="perfil-pregunta">Nueva Pregunta de Seguridad</label>
+                                <select id="perfil-pregunta" required>
+                                    <option value="" disabled selected>Elija una nueva opción...</option>
+                                    <option value="1">¿Cuál es el nombre de tu primera mascota?</option>
+                                    <option value="2">¿En qué ciudad nació tu madre?</option>
+                                    <option value="3">¿Cuál fue tu escuela primaria?</option>
+                                    <option value="4">¿Cuál es tu color favorito de la infancia?</option>
+                                    <option value="5">¿Cuál era la marca de tu primer vehículo/carro?</option>
+                                </select>
+                            </div>
+                            <div class="form-field form-field--full">
+                                <label for="perfil-respuesta">Nueva Respuesta de Seguridad</label>
+                                <input type="text" id="perfil-respuesta" required placeholder="Introduzca su nueva respuesta secreta">
+                            </div>
+
+                            <div class="form-actions form-field--full mt-2">
+                                <button type="submit" class="btn btn--primary">Guardar Pregunta</button>
+                            </div>
+                        </form>
+
+                        <h2 class="section-title">Cambiar Contraseña de Acceso</h2>
+                        <form id="form-perfil-clave" class="form-grid">
+                            <div class="form-field">
+                                <label for="perfil-clave">Nueva Contraseña Numérica</label>
+                                <input type="password" id="perfil-clave" required placeholder="Mínimo 6 números" maxlength="12">
+                            </div>
+                            <div class="form-field">
+                                <label for="perfil-clave-confirmar">Confirmar Nueva Contraseña</label>
+                                <input type="password" id="perfil-clave-confirmar" required placeholder="Repita la contraseña" maxlength="12">
+                            </div>
+
+                            <div class="form-actions form-field--full mt-2">
+                                <button type="submit" class="btn btn--primary">Actualizar Contraseña</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+        import { DashboardModelo } from './js/dashboard-modelo.js';
+        import { DashboardVista } from './js/dashboard-vista.js';
+        import { DashboardControlador } from './js/dashboard-controlador.js';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelo = new DashboardModelo();
+            const vista = new DashboardVista(modelo);
+            const controlador = new DashboardControlador(modelo, vista);
+            controlador.init();
+        });
+    </script>
+</body>
+</html>

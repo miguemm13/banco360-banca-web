@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Recuperar Cuenta</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="brand-header">
+            <img src="images/banco360-logo.svg" alt="BANCO 360">
+        </div>
+        
+        <div class="auth-card">
+            <h1 class="auth-title">Recuperar Acceso</h1>
+            <p class="auth-subtitle">Siga los pasos interactivos de validación de identidad.</p>
+
+            <form id="form-recovery" class="auth-form" novalidate>
+                <div class="form-field" id="block-recovery-user">
+                    <label for="rec-user">Usuario o Cédula de Identidad</label>
+                    <div class="input-icon">
+                        <i class="bx bx-user"></i>
+                        <input type="text" id="rec-user" required placeholder="Introduzca su usuario registrado">
+                    </div>
+                </div>
+
+                <div class="form-field" id="block-recovery-question" style="display: none;">
+                    <label id="lbl-recovery-question" style="color: var(--accent); font-weight: 600;">Pregunta de Seguridad</label>
+                    <div class="input-icon">
+                        <i class="bx bx-help-circle"></i>
+                        <input type="text" id="rec-answer" placeholder="Introduzca su respuesta secreta">
+                    </div>
+                </div>
+
+                <div id="block-recovery-pass" style="display: none; flex-direction: column; gap: 1.25rem;">
+                    <div class="form-field">
+                        <label for="rec-new-pass">Nueva Contraseña Numérica</label>
+                        <div class="input-icon">
+                            <i class="bx bx-lock-alt"></i>
+                            <input type="password" id="rec-new-pass" placeholder="Mínimo 6 números" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="rec-confirm-pass">Confirmar Nueva Contraseña</label>
+                        <div class="input-icon">
+                            <i class="bx bx-lock-alt"></i>
+                            <input type="password" id="rec-confirm-pass" placeholder="Repita la nueva contraseña" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit-recovery" class="btn btn--primary btn--full">Verificar Usuario</button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="login.html" class="link-btn"><i class="bx bx-left-arrow-alt"></i> Volver al inicio de sesión</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast-region" id="toast-region"></div>
+    <script type="module" src="./js/recovery-core.js"></script>
+</body>
+</html>

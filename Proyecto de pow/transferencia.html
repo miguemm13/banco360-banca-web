@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Transferencias</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar-panel">
+            <div class="brand">
+                
+                <img src="images/banco360-logo.svg" alt="BANCO 360" class="brand__logo">
+            </div>
+            <nav class="sidebar-nav">
+                <p class="nav-section-label">Principal</p>
+                <button type="button" class="nav-item" data-nav="landing">
+                    <i class="bx bx-home-alt-2"></i> Resumen
+                </button>
+                <button type="button" class="nav-item" data-nav="historial">
+                    <i class="bx bx-list-ul"></i> Historial
+                </button>
+                
+                <p class="nav-section-label">Operaciones en Bs.</p>
+                <button type="button" class="nav-item is-active" data-nav="transferencia">
+                    <i class="bx bx-transfer-alt"></i> Transferencias
+                </button>
+                <button type="button" class="nav-item" data-nav="pagomovil">
+                    <i class="bx bx-mobile-alt"></i> Pago móvil
+                </button>
+                <button type="button" class="nav-item" data-nav="deposito">
+                    <i class="bx bx-down-arrow-circle"></i> Depósitos
+                </button>
+
+                <p class="nav-section-label">Ajustes</p>
+                <button type="button" class="nav-item" data-nav="perfil">
+                    <i class="bx bx-user"></i> Ver perfil
+                </button>
+                <button type="button" class="nav-item" id="btn-theme-toggle">
+                    <i class="bx bx-sun"></i> <span>Modo claro</span>
+                </button>
+                <button type="button" class="nav-item nav-item--danger" id="btn-logout" style="color: var(--negative);">
+                    <i class="bx bx-log-out-circle"></i> Cerrar sesión
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar__titles">
+                    <h1 class="topbar__title" id="main-heading">Transferencias</h1>
+                    <p class="topbar__subtitle" id="main-subtitle">Envío inmediato de fondos a cuentas de otros bancos</p>
+                </div>
+                <div class="topbar__actions">
+                    <div class="account-chip">Cuenta ••••9012 • Bs.</div>
+                    <div class="pill pill--ok">
+                        <span class="pill__dot"></span>
+                        Sesión activa
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-views">
+                <section id="view-transferencia" class="view view--active">
+                    <div class="card card--glass card--compact card--form-hero">
+                        <div class="card__head">
+                            <h2 class="card__title">Nueva Transferencia</h2>
+                        </div>
+                        <p class="card__lede" style="margin-bottom: 1.5rem;">Complete los datos del beneficiario para realizar la transferencia de fondos.</p>
+                        
+                        <form id="form-transferencia" class="form-grid">
+                            <div class="form-field">
+                                <label for="tx-banco">Banco Destinatario</label>
+                                <select id="tx-banco" required>
+                                    <option value="Banco Mercantil">Banco Mercantil</option>
+                                    <option value="Banesco">Banesco</option>
+                                    <option value="Banco de Venezuela">Banco de Venezuela</option>
+                                    <option value="BBVA Provincial">BBVA Provincial</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="tx-cuenta">Número de Cuenta (20 dígitos)</label>
+                                <input type="text" id="tx-cuenta" maxlength="20" placeholder="0102XXXXXXXXXXXXXX" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="tx-cedula">Cédula del Titular (V/E)</label>
+                                <input type="text" id="tx-cedula" placeholder="V-12345678" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="tx-monto">Monto en Bolívares (Bs.)</label>
+                                <input type="number" step="0.01" id="tx-monto" placeholder="0.00" required>
+                            </div>
+                            <div class="form-field form-field--full">
+                                <label for="tx-concepto">Concepto de Transferencia</label>
+                                <input type="text" id="tx-concepto" placeholder="Ej. Pago de servicios">
+                            </div>
+                            <div class="form-actions form-field--full">
+                                <button type="submit" class="btn btn--primary btn--full">Ejecutar Transferencia</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+        import { DashboardModelo } from './js/dashboard-modelo.js';
+        import { DashboardVista } from './js/dashboard-vista.js';
+        import { DashboardControlador } from './js/dashboard-controlador.js';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelo = new DashboardModelo();
+            const vista = new DashboardVista(modelo);
+            const controlador = new DashboardControlador(modelo, vista);
+            controlador.init();
+        });
+    </script>
+</body>
+</html>

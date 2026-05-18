@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Iniciar Sesión</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+<body>
+    <button type="button" class="theme-toggle" id="btn-theme-toggle" aria-label="Alternar tema">
+        <i class="bx bx-moon"></i>
+    </button>
+    <div class="auth-wrapper">
+        <div class="brand-header">
+            <img src="images/banco360-logo.svg" alt="BANCO 360">
+        </div>
+        
+        <div class="auth-card">
+            
+            <div id="view-login" class="auth-view active">
+                <h1 class="auth-title">Bienvenido de vuelta</h1>
+                <p class="auth-subtitle">Ingresa tus credenciales para acceder a tu cuenta bancaria.</p>
+
+                <form id="form-login" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="login-user">Usuario o Cédula</label>
+                        <div class="input-icon">
+                            <i class="bx bx-user"></i>
+                            <input type="text" id="login-user" required placeholder="Ej. V-12345678" autocomplete="username">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="login-pass">Contraseña</label>
+                        <div class="input-icon">
+                            <i class="bx bx-lock-alt"></i>
+                            <input type="password" id="login-pass" required placeholder="••••••" autocomplete="current-password">
+                        </div>
+                    </div>
+                    <div class="auth-options">
+                        <button type="button" class="link-btn" id="btn-to-recovery">¿Olvidó su contraseña?</button>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Iniciar Sesión</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>¿No tiene una cuenta? <button type="button" class="link-btn" id="btn-to-register">Regístrese aquí</button></p>
+                </div>
+            </div>
+
+            <div id="view-register" class="auth-view" hidden>
+                <h1 class="auth-title">Crear Cuenta</h1>
+                <p class="auth-subtitle">Regístrate en nuestra plataforma premium digital.</p>
+
+                <form id="form-registro" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="reg-user">Usuario o Cédula</label>
+                        <div class="input-icon">
+                            <i class="bx bx-user-plus"></i>
+                            <input type="text" id="reg-user" required placeholder="Ej. V-87654321">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="reg-pass">Contraseña de Internet (Numérica)</label>
+                        <div class="input-icon">
+                            <i class="bx bx-shield-quarter"></i>
+                            <input type="password" id="reg-pass" required placeholder="Mínimo 6 números" maxlength="12">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="reg-confirm">Confirmar Contraseña</label>
+                        <div class="input-icon">
+                            <i class="bx bx-lock-open-alt"></i>
+                            <input type="password" id="reg-confirm" required placeholder="Repita la contraseña anterior">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Continuar</button>
+                </form>
+
+                <div class="auth-footer">
+                    <button type="button" class="link-btn" id="btn-reg-to-login">Volver al inicio de sesión</button>
+                </div>
+            </div>
+
+            <div id="view-security-setup" class="auth-view" hidden>
+                <h1 class="auth-title">Pregunta de Seguridad</h1>
+                <p class="auth-subtitle">Establece un método de respaldo para la recuperación de tus credenciales bancarias.</p>
+
+                <form id="form-security" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="setup-question">Seleccione una pregunta</label>
+                        <div class="input-icon">
+                            <i class="bx bx-help-circle"></i>
+                            <select id="setup-question" required>
+                                <option value="" disabled selected>Elija una opción...</option>
+                                <option value="1">¿Cuál es el nombre de tu primera mascota?</option>
+                                <option value="2">¿En qué ciudad nació tu madre?</option>
+                                <option value="3">¿Cuál fue tu escuela primaria?</option>
+                                <option value="4">¿Cuál es tu color favorito de la infancia?</option>
+                                <option value="5">¿Cuál era la marca de tu primer vehículo/carro?</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="setup-answer">Respuesta Secreta</label>
+                        <div class="input-icon">
+                            <i class="bx bx-key"></i>
+                            <input type="text" id="setup-answer" required placeholder="Introduzca su respuesta">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Finalizar Registro</button>
+                </form>
+            </div>
+
+            <div id="view-recovery" class="auth-view" hidden>
+                <h1 class="auth-title" id="recovery-title">Recuperación</h1>
+                <p class="auth-subtitle" id="recovery-subtitle">Siga las verificaciones de seguridad del canal.</p>
+
+                <form id="form-recovery" class="auth-form" novalidate>
+                    <div class="form-field" id="recovery-user-block">
+                        <label for="rec-user">Usuario o Cédula a Recuperar</label>
+                        <div class="input-icon">
+                            <i class="bx bx-id-card"></i>
+                            <input type="text" id="rec-user" placeholder="Ej. V-12345678">
+                        </div>
+                    </div>
+
+                    <div class="form-field" id="recovery-question-block" hidden>
+                        <label id="lbl-recovery-question" class="question-highlight">Pregunta de Seguridad</label>
+                        <div class="input-icon">
+                            <i class="bx bx-message-rounded-dots"></i>
+                            <input type="text" id="rec-answer" placeholder="Introduzca su respuesta">
+                        </div>
+                    </div>
+
+                    <div id="recovery-new-pass-block" hidden>
+                        <div class="form-field">
+                            <label for="rec-new-pass">Nueva Contraseña Numérica</label>
+                            <div class="input-icon">
+                                <i class="bx bx-lock-alt"></i>
+                                <input type="password" id="rec-new-pass" placeholder="Mínimo 6 números" maxlength="12">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="rec-confirm-pass">Confirmar Nueva Contraseña</label>
+                            <div class="input-icon">
+                                <i class="bx bx-check-shield"></i>
+                                <input type="password" id="rec-confirm-pass" placeholder="Confirme sus dígitos numéricos">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-submit-recovery" class="btn btn--primary btn--full">Verificar Usuario</button>
+                </form>
+
+                <div class="auth-footer">
+                    <button type="button" class="link-btn" id="btn-rec-to-login">Volver al inicio de sesión</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+        import { LoginModelo } from './js/modelo.js';
+        import { LoginVista } from './js/vista.js';
+        import { LoginControlador } from './js/controlador.js';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelo = new LoginModelo();
+            const vista = new LoginVista();
+            const controlador = new LoginControlador(modelo, vista);
+            controlador.init();
+
+            // Configuración del botón de tema
+            const btnTheme = document.getElementById("btn-theme-toggle");
+            const iconTheme = btnTheme.querySelector("i");
+            
+            function updateThemeIcon() {
+                const isLight = document.documentElement.getAttribute("data-theme") === "light";
+                iconTheme.className = isLight ? "bx bx-sun" : "bx bx-moon";
+            }
+            
+            updateThemeIcon();
+            
+            btnTheme.addEventListener("click", () => {
+                const isLight = document.documentElement.getAttribute("data-theme") === "light";
+                const newTheme = isLight ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", newTheme);
+                localStorage.setItem("banco360_theme", newTheme);
+                updateThemeIcon();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+/* Tipografía */
+.auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.auth-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Estilos de Formularios */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.input-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon i.bx {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    pointer-events: none;
+    transition: color 0.3s;
+}
+
+.input-icon input,
+.input-icon select {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.input-icon input::placeholder {
+    color: rgba(139, 152, 171, 0.5);
+}
+
+.input-icon input:focus,
+.input-icon select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.input-icon input:focus + i.bx,
+.input-icon input:focus ~ i.bx {
+    color: var(--accent);
+}
+
+.btn-toggle-pwd {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-toggle-pwd:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+}
+
+.btn-toggle-pwd i.bx {
+    position: static;
+    pointer-events: auto;
+}
+
+.link-forgot {
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    align-self: flex-end;
+    margin-top: 0.2rem;
+    font-weight: 500;
+}
+
+.link-forgot:hover {
+    text-decoration: underline;
+}
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn--primary {
+    background: linear-gradient(135deg, var(--accent) 0%, #c48a0f 100%);
+    color: #0a0e14;
+    box-shadow: 0 4px 15px rgba(232, 163, 23, 0.25);
+    margin-top: 0.5rem;
+}
+
+.btn--primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(232, 163, 23, 0.35);
+    background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
+}
+
+.btn--primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn--primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn--full {
+    width: 100%;
+}
+
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
+
+.link-btn:hover {
+    text-decoration: underline;
+}
+
+/* Notificaciones Flotantes */
+.toast-region {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    padding: 0.85rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(18, 24, 32, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast i {
+    font-size: 1.25rem;
+}
+
+.toast--in {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast--out {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.toast--ok {
+    border-left: 4px solid var(--positive);
+}
+
+.toast--ok i {
+    color: var(--positive);
+}
+
+.toast--err {
+    border-left: 4px solid var(--negative);
+}
+
+.toast--err i {
+    color: var(--negative);
+}
+
+
+/* Pregunta destacada en Recuperación */
+.question-highlight {
+    display: block;
+    padding: 0.85rem 1rem;
+    background: rgba(232, 163, 23, 0.1);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    color: var(--accent) !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+/* Asegurar legibilidad de las opciones del select */
+.input-icon select option {
+    background-color: var(--bg);
+    color: var(--text);
+}

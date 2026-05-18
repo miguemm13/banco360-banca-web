@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Crear Cuenta</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="brand-header">
+            <img src="images/banco360-logo.svg" alt="BANCO 360">
+        </div>
+        
+        <div class="auth-card">
+            <div id="step-register-1">
+                <h1 class="auth-title">Crear Cuenta</h1>
+                <p class="auth-subtitle">Regístrese para abrir su banca por internet de forma segura.</p>
+                
+                <form id="form-register-1" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="reg-user">Usuario o Cédula</label>
+                        <div class="input-icon">
+                            <i class="bx bx-user"></i>
+                            <input type="text" id="reg-user" required placeholder="Ej. V-12345678">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="reg-pass">Contraseña Numérica (Mínimo 6 dígitos)</label>
+                        <div class="input-icon">
+                            <i class="bx bx-lock-alt"></i>
+                            <input type="password" id="reg-pass" required placeholder="Ej. 123456" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="reg-confirm">Confirmar Contraseña</label>
+                        <div class="input-icon">
+                            <i class="bx bx-lock-alt"></i>
+                            <input type="password" id="reg-confirm" required placeholder="Repita su contraseña" inputmode="numeric">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Continuar paso 2</button>
+                </form>
+            </div>
+
+            <div id="step-register-2" style="display: none;">
+                <h1 class="auth-title">Configurar Seguridad</h1>
+                <p class="auth-subtitle">Establezca los parámetros de recuperación para proteger su cuenta.</p>
+                
+                <form id="form-register-2" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="setup-question">Pregunta Secreta (Seleccione una)</label>
+                        <div class="input-icon">
+                            <i class="bx bx-help-circle"></i>
+                            <select id="setup-question" required class="select-clean">
+                                <option value="1">¿Cuál es el nombre de tu primera mascota?</option>
+                                <option value="2">¿En qué ciudad nació tu madre?</option>
+                                <option value="3">¿Cuál fue tu escuela primaria?</option>
+                                <option value="4">¿Cuál es tu color favorito de la infancia?</option>
+                                <option value="5">¿Cuál era la marca de tu primer vehículo/carro?</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="setup-answer">Respuesta de Seguridad</label>
+                        <div class="input-icon">
+                            <i class="bx bx-key"></i>
+                            <input type="text" id="setup-answer" required placeholder="Escriba su respuesta secreta">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Finalizar Registro</button>
+                </form>
+            </div>
+
+            <div class="auth-footer">
+                <p>¿Ya tiene una cuenta? <a href="login.html" class="link-btn">Inicie sesión</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast-region" id="toast-region"></div>
+    <script type="module" src="./js/register-core.js"></script>
+</body>
+</html>

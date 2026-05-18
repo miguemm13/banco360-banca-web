@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Simulación de Depósito</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar-panel">
+            <div class="brand">
+                
+                <img src="images/banco360-logo.svg" alt="BANCO 360" class="brand__logo">
+            </div>
+            <nav class="sidebar-nav">
+                <p class="nav-section-label">Principal</p>
+                <button type="button" class="nav-item" data-nav="landing">
+                    <i class="bx bx-home-alt-2"></i> Resumen
+                </button>
+                <button type="button" class="nav-item" data-nav="historial">
+                    <i class="bx bx-list-ul"></i> Historial
+                </button>
+                
+                <p class="nav-section-label">Operaciones en Bs.</p>
+                <button type="button" class="nav-item" data-nav="transferencia">
+                    <i class="bx bx-transfer-alt"></i> Transferencias
+                </button>
+                <button type="button" class="nav-item" data-nav="pagomovil">
+                    <i class="bx bx-mobile-alt"></i> Pago móvil
+                </button>
+                <button type="button" class="nav-item is-active" data-nav="deposito">
+                    <i class="bx bx-down-arrow-circle"></i> Depósitos
+                </button>
+
+                <p class="nav-section-label">Ajustes</p>
+                <button type="button" class="nav-item" data-nav="perfil">
+                    <i class="bx bx-user"></i> Ver perfil
+                </button>
+                <button type="button" class="nav-item" id="btn-theme-toggle">
+                    <i class="bx bx-sun"></i> <span>Modo claro</span>
+                </button>
+                <button type="button" class="nav-item nav-item--danger" id="btn-logout" style="color: var(--negative);">
+                    <i class="bx bx-log-out-circle"></i> Cerrar sesión
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar__titles">
+                    <h1 class="topbar__title" id="main-heading">Simulación de Depósito</h1>
+                    <p class="topbar__subtitle" id="main-subtitle">Ingresar fondos de demostración a la cuenta corriente</p>
+                </div>
+                <div class="topbar__actions">
+                    <div class="account-chip">Cuenta ••••9012 • Bs.</div>
+                    <div class="pill pill--ok">
+                        <span class="pill__dot"></span>
+                        Sesión activa
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-views">
+                <section id="view-deposito" class="view view--active">
+                    <div class="card card--glass card--compact card--form-hero">
+                        <div class="card__head">
+                            <h2 class="card__title">Realizar Depósito</h2>
+                        </div>
+                        <p class="card__lede" style="margin-bottom: 1.5rem;">Utilice esta herramienta para ingresar fondos a su cuenta corriente. Las transacciones se reflejarán inmediatamente en su saldo.</p>
+                        <form id="form-deposito" class="form-grid">
+                            <div class="form-field">
+                                <label for="dep-monto">Monto Total a Depositar (Bs.)</label>
+                                <input type="number" step="0.01" id="dep-monto" placeholder="0.00" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="dep-canal">Origen de los Fondos</label>
+                                <select id="dep-canal" required>
+                                    <option value="Depósito por Taquilla">Depósito por Taquilla Presencial</option>
+                                    <option value="Inyección de Nómina">Acreditación de Nómina UCAB</option>
+                                    <option value="Transferencia Recibida">Transferencia Externa Recibida</option>
+                                </select>
+                            </div>
+                            <div class="form-actions form-field--full">
+                                <button type="submit" class="btn btn--primary">Procesar Depósito</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+        import { DashboardModelo } from './js/dashboard-modelo.js';
+        import { DashboardVista } from './js/dashboard-vista.js';
+        import { DashboardControlador } from './js/dashboard-controlador.js';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const modelo = new DashboardModelo();
+            const vista = new DashboardVista(modelo);
+            const controlador = new DashboardControlador(modelo, vista);
+            controlador.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco 360 — Sesión Finalizada</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+    <script>
+        const savedTheme = localStorage.getItem("banco360_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+    <style>
+        .logout-view {
+            text-align: center;
+            padding: 2rem;
+        }
+        .logout-icon {
+            font-size: 5rem;
+            color: var(--positive);
+            margin-bottom: 1rem;
+            animation: bounceIn 0.8s ease-out forwards;
+        }
+        .logout-spinner {
+            margin-top: 2rem;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <button type="button" class="theme-toggle" id="btn-theme-toggle" aria-label="Alternar tema">
+        <i class="bx bx-moon"></i>
+    </button>
+    <div class="auth-wrapper">
+        <div class="brand-header">
+            <img src="images/banco360-logo.svg" alt="BANCO 360">
+        </div>
+        
+        <div class="auth-card">
+            <div class="logout-view">
+                <i class="bx bx-check-shield logout-icon"></i>
+                <h1 class="auth-title">Sesión Finalizada</h1>
+                <p class="auth-subtitle">Su conexión con la banca en línea se ha cerrado de manera segura.</p>
+                
+                <div class="logout-spinner">
+                    <i class="bx bx-loader-alt bx-spin"></i>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">
+                    Redirigiendo al portal principal...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Limpiar la sesión actual de manera explícita (aunque en dashboard-modelo se debe asegurar)
+        localStorage.removeItem("banco360_usuario_activo");
+
+        // Redirigir luego de 3 segundos
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 3000);
+
+        // Configuración del botón de tema
+        const btnTheme = document.getElementById("btn-theme-toggle");
+        const iconTheme = btnTheme.querySelector("i");
+        
+        function updateThemeIcon() {
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            iconTheme.className = isLight ? "bx bx-sun" : "bx bx-moon";
+        }
+        
+        updateThemeIcon();
+        
+        btnTheme.addEventListener("click", () => {
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            const newTheme = isLight ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", newTheme);
+            localStorage.setItem("banco360_theme", newTheme);
+            updateThemeIcon();
+        });
+    </script>
+</body>
+</html>
